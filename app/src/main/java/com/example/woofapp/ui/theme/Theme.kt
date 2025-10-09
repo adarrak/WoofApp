@@ -77,7 +77,6 @@ private val DarkColors = darkColorScheme(
 )
 
 
-
 @Composable
 fun WoofAppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -100,7 +99,7 @@ fun WoofAppTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         shapes = Shapes,
-//typography = AppTypography,
+        typography = AppTypography,
         content = content
     )
 }
