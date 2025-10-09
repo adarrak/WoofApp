@@ -44,6 +44,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -73,11 +74,14 @@ fun WoofApp() {
         }
     ) { innerPadding ->
         LazyColumn(contentPadding = innerPadding) {
-            items(dogs) {
-                WoofCard(
-                    dog = it,
-                    modifier = Modifier.padding(dimensionResource(R.dimen.padding_small))
-                )
+            dogs.forEach {
+                item (key = it.id)
+                {
+                    WoofCard(
+                        dog = it,
+                        modifier = Modifier.padding(dimensionResource(R.dimen.padding_small))
+                    )
+                }
             }
         }
     }
