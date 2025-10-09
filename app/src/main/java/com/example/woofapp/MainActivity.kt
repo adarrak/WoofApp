@@ -92,7 +92,7 @@ fun WoofCard(
     dog: Dog,
     modifier: Modifier = Modifier
 ) {
-    var expanded by remember { mutableStateOf(false) }
+
     Card(
         modifier = modifier,
         colors = CardDefaults.cardColors(
@@ -111,6 +111,7 @@ fun WoofCard(
                     )
                 )
         ) {
+            var expanded by remember { mutableStateOf(false) }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
